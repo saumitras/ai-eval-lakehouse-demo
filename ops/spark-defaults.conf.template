@@ -1,0 +1,19 @@
+spark.sql.extensions                                    org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions
+spark.sql.catalogImplementation                         in-memory
+spark.sql.warehouse.dir                                 /tmp/spark-warehouse
+spark.driver.extraJavaOptions                           -Daws.region=${AWS_REGION} -Dderby.system.home=/tmp/derby -Ddatanucleus.schema.autoCreateTables=true
+spark.executor.extraJavaOptions                         -Daws.region=${AWS_REGION} -Dderby.system.home=/tmp/derby -Ddatanucleus.schema.autoCreateTables=true
+spark.sql.catalog.polaris                               org.apache.iceberg.spark.SparkCatalog
+spark.sql.catalog.polaris.catalog-impl                  org.apache.iceberg.rest.RESTCatalog
+spark.sql.catalog.polaris.uri                           http://localhost:8181/api/catalog
+spark.sql.catalog.polaris.credential                    ${POLARIS_CLIENT_ID}:${POLARIS_CLIENT_SECRET}
+spark.sql.catalog.polaris.warehouse                     ${POLARIS_WAREHOUSE}
+spark.sql.catalog.polaris.scope                         PRINCIPAL_ROLE:ALL
+spark.hadoop.fs.s3.impl                                 org.apache.hadoop.fs.s3a.S3AFileSystem
+spark.sql.catalog.polaris.s3.access-key-id              ${POLARIS_AWS_ACCESS_KEY_ID}
+spark.sql.catalog.polaris.s3.secret-access-key          ${POLARIS_AWS_SECRET_ACCESS_KEY}
+spark.sql.catalog.polaris.s3.region                     ${AWS_REGION}
+spark.sql.catalog.polaris.client.region                 ${AWS_REGION}
+spark.hadoop.fs.s3a.access.key                          ${AWS_ACCESS_KEY_ID}
+spark.hadoop.fs.s3a.secret.key                          ${AWS_SECRET_ACCESS_KEY}
+spark.hadoop.fs.s3a.region                              ${AWS_REGION}

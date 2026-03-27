@@ -1,0 +1,2 @@
+from evallakehouse.spark_jobs.trace_ingestion import run as run_trace_ingestion
+from evallakehouse.spark_jobs.metrics_ingestion import run as run_metrics_ingestion

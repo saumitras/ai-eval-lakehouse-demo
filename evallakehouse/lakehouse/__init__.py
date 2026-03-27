@@ -1,0 +1,1 @@
+from evallakehouse.lakehouse.schema_init import init_schema
